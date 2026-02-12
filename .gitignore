@@ -1,0 +1,50 @@
+# Dependencies
+node_modules
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Build output
+dist
+dist-ssr
+website/dist
+
+# SQLite database
+website/data
+
+# Uploads (if containing sensitive paths)
+# website/server/uploads
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Editor
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+
+# Planning/docs (not needed in deploy)
+brand_kit.md
+implementation_plan.md
+MCP_SETUP.md
+page_spec_*.md
+project_structure.md
+seo_strategy.md
+task.md
+ui_ux_strategy.md
+website_analysis_report.md
+WORKFLOW.md
+
+# Client assets (large, add manually if needed)
+Photos client gave us/
+
+# Cursor workspace (optional - remove to include)
+.cursor/

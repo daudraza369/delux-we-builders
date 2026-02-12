@@ -1,0 +1,14 @@
+{
+  "name": "delux-we-builders",
+  "private": true,
+  "description": "D-Lux We Builders website with backend CMS",
+  "scripts": {
+    "build": "cd website && npm install --legacy-peer-deps && npm run build",
+    "start": "node website/server/index.js",
+    "dev:client": "cd website && npm run dev",
+    "dev:server": "cd website && npm run server"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
