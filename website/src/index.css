@@ -108,3 +108,8 @@
 .map-filter {
   filter: grayscale(100%) invert(92%) contrast(83%);
 }
+
+/* Logo color filter – matches theme primary (#137fec) */
+.logo-theme {
+  filter: brightness(0) saturate(100%) invert(42%) sepia(93%) saturate(1800%) hue-rotate(196deg) brightness(98%) contrast(101%);
+}

@@ -36,7 +36,6 @@ export function AdminServices() {
             <img src={s.image || '/images/service-remodeling.jpg'} alt={s.alt || s.title || ''} className="w-full h-32 object-cover" />
             <div className="p-4">
               <h3 className="font-bold text-white">{s.title}</h3>
-              <p className="text-primary text-sm font-semibold">{s.price}</p>
               <p className="text-slate-400 text-sm mt-2 line-clamp-2">{s.description}</p>
             </div>
           </div>

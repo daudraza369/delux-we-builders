@@ -44,14 +44,14 @@ console.log('✓ Seeded 12 gallery projects');
 // Clear and re-seed services
 db.prepare('DELETE FROM services').run();
 const servicesItems = [
-  ['Remodeling', 'Full-scale renovations transforming existing spaces into modern masterpieces.', '/images/service-remodeling.jpg', 'architecture', 'From $15,000', 'Modern living room renovation'],
-  ['Carpentry', 'Custom woodwork, cabinetry, and structural framing with artisanal detail.', '/images/service-carpentry.jpg', 'carpenter', 'From $2,500', 'Custom wooden shelving'],
-  ['Flooring', 'Luxury hardwood, tile, and stone installation for durable elegance.', '/images/service-flooring.jpg', 'grid_view', 'From $3/sq ft', 'Luxury marble flooring'],
-  ['MEP Engineering', 'Seamless integration of mechanical, electrical, and plumbing systems.', '/images/service-mep.jpg', 'electrical_services', 'From $5,000', 'MEP installation'],
-  ['Painting', 'Flawless interior and exterior finishes.', '/images/service-painting.jpg', 'format_paint', 'From $2,000', 'Interior painting'],
+  ['Remodeling', 'Full-scale renovations transforming existing spaces into modern masterpieces.', '/images/service-remodeling.jpg', 'architecture', 'Modern living room renovation'],
+  ['Carpentry', 'Custom woodwork, cabinetry, and structural framing with artisanal detail.', '/images/service-carpentry.jpg', 'carpenter', 'Custom wooden shelving'],
+  ['Flooring', 'Luxury hardwood, tile, and stone installation for durable elegance.', '/images/service-flooring.jpg', 'grid_view', 'Luxury marble flooring'],
+  ['MEP Engineering', 'Seamless integration of mechanical, electrical, and plumbing systems.', '/images/service-mep.jpg', 'electrical_services', 'MEP installation'],
+  ['Painting', 'Flawless interior and exterior finishes.', '/images/service-painting.jpg', 'format_paint', 'Interior painting'],
 ];
 const insertService = db.prepare(
-  'INSERT INTO services (title, description, image, icon, price, alt, display_order) VALUES (?, ?, ?, ?, ?, ?, ?)'
+  'INSERT INTO services (title, description, image, icon, alt, display_order) VALUES (?, ?, ?, ?, ?, ?)'
 );
 servicesItems.forEach((row, i) => insertService.run(...row, i));
 console.log('✓ Seeded 5 services');

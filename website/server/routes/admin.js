@@ -156,7 +156,7 @@ router.get('/services', authMiddleware, (req, res) => {
 
 router.post('/services', authMiddleware, upload.single('image'), (req, res) => {
   try {
-    const { title, description, icon, price, alt } = req.body;
+    const { title, description, icon, alt } = req.body;
     if (!title || !description) return res.status(400).json({ error: 'Title and description required' });
     let image = req.body.image || '/images/service-remodeling.jpg';
     if (req.file) {
@@ -166,8 +166,8 @@ router.post('/services', authMiddleware, upload.single('image'), (req, res) => {
       writeFileSync(filepath, req.file.buffer);
       image = `/images/${filename}`;
     }
-    const stmt = db.prepare('INSERT INTO services (title, description, image, icon, price, alt) VALUES (?, ?, ?, ?, ?, ?)');
-    const result = stmt.run(title, description, image, icon || 'architecture', price || '', alt || '');
+    const stmt = db.prepare('INSERT INTO services (title, description, image, icon, alt) VALUES (?, ?, ?, ?, ?)');
+    const result = stmt.run(title, description, image, icon || 'architecture', alt || '');
     res.status(201).json({ id: result.lastInsertRowid });
   } catch (err) {
     console.error(err);
@@ -188,9 +188,9 @@ router.put('/services/:id', authMiddleware, upload.single('image'), (req, res) =
       writeFileSync(filepath, req.file.buffer);
       image = `/images/${filename}`;
     }
-    const { title, description, icon, price, alt } = req.body;
-    db.prepare('UPDATE services SET title=?, description=?, image=?, icon=?, price=?, alt=? WHERE id=?').run(
-      title || existing.title, description || existing.description, image, icon || existing.icon, price ?? existing.price, alt ?? existing.alt, id
+    const { title, description, icon, alt } = req.body;
+    db.prepare('UPDATE services SET title=?, description=?, image=?, icon=?, alt=? WHERE id=?').run(
+      title || existing.title, description || existing.description, image, icon || existing.icon, alt ?? existing.alt, id
     );
     res.json({ success: true });
   } catch (err) {

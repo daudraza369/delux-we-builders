@@ -6,7 +6,7 @@ const router = Router();
 router.get('/', (req, res) => {
   try {
     const rows = db.prepare(
-      "SELECT id, title, description, image, icon, price, COALESCE(alt, '') as alt FROM services ORDER BY display_order ASC, id ASC"
+      "SELECT id, title, description, image, icon, COALESCE(alt, '') as alt FROM services ORDER BY display_order ASC, id ASC"
     ).all();
     res.json(rows);
   } catch (err) {

@@ -54,7 +54,6 @@ export function initDb() {
       description TEXT NOT NULL,
       image TEXT NOT NULL,
       icon TEXT,
-      price TEXT,
       alt TEXT,
       display_order INTEGER DEFAULT 0,
       created_at TEXT DEFAULT (datetime('now'))
@@ -65,6 +64,13 @@ export function initDb() {
       value TEXT NOT NULL
     );
   `);
+
+  try {
+    const cols = db.prepare("PRAGMA table_info(services)").all();
+    if (cols.some((c) => c.name === 'price')) {
+      db.exec('ALTER TABLE services DROP COLUMN price');
+    }
+  } catch (_) {}
 
   seedIfEmpty();
 }
@@ -115,14 +121,14 @@ function seedIfEmpty() {
   const servicesCount = db.prepare('SELECT COUNT(*) as c FROM services').get();
   if (servicesCount.c === 0) {
     const servicesItems = [
-      ['Remodeling', 'Full-scale renovations transforming existing spaces into modern masterpieces.', '/images/service-remodeling.jpg', 'architecture', 'From $15,000', 'Modern living room renovation'],
-      ['Carpentry', 'Custom woodwork, cabinetry, and structural framing with artisanal detail.', '/images/service-carpentry.jpg', 'carpenter', 'From $2,500', 'Custom wooden shelving'],
-      ['Flooring', 'Luxury hardwood, tile, and stone installation for durable elegance.', '/images/service-flooring.jpg', 'grid_view', 'From $3/sq ft', 'Luxury marble flooring'],
-      ['MEP Engineering', 'Seamless integration of mechanical, electrical, and plumbing systems.', '/images/service-mep.jpg', 'electrical_services', 'From $5,000', 'MEP installation'],
-      ['Painting', 'Flawless interior and exterior finishes.', '/images/service-painting.jpg', 'format_paint', 'From $2,000', 'Interior painting'],
+      ['Remodeling', 'Full-scale renovations transforming existing spaces into modern masterpieces.', '/images/service-remodeling.jpg', 'architecture', 'Modern living room renovation'],
+      ['Carpentry', 'Custom woodwork, cabinetry, and structural framing with artisanal detail.', '/images/service-carpentry.jpg', 'carpenter', 'Custom wooden shelving'],
+      ['Flooring', 'Luxury hardwood, tile, and stone installation for durable elegance.', '/images/service-flooring.jpg', 'grid_view', 'Luxury marble flooring'],
+      ['MEP Engineering', 'Seamless integration of mechanical, electrical, and plumbing systems.', '/images/service-mep.jpg', 'electrical_services', 'MEP installation'],
+      ['Painting', 'Flawless interior and exterior finishes.', '/images/service-painting.jpg', 'format_paint', 'Interior painting'],
     ];
     const insertService = db.prepare(
-      'INSERT INTO services (title, description, image, icon, price, alt, display_order) VALUES (?, ?, ?, ?, ?, ?, ?)'
+      'INSERT INTO services (title, description, image, icon, alt, display_order) VALUES (?, ?, ?, ?, ?, ?)'
     );
     servicesItems.forEach((row, i) => insertService.run(...row, i));
     console.log('Seeded 5 default services.');

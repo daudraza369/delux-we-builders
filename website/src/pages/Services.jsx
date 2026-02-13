@@ -10,7 +10,6 @@ const FALLBACK_SERVICES = [
     image: '/images/service-remodeling.jpg',
     icon: 'architecture',
     alt: 'Modern minimalist living room renovation',
-    price: 'From $15,000',
   },
   {
     title: 'Carpentry',
@@ -19,7 +18,6 @@ const FALLBACK_SERVICES = [
     image: '/images/service-carpentry.jpg',
     icon: 'carpenter',
     alt: 'Custom wooden shelving and carpentry',
-    price: 'From $2,500',
   },
   {
     title: 'Flooring',
@@ -28,7 +26,6 @@ const FALLBACK_SERVICES = [
     image: '/images/service-flooring.jpg',
     icon: 'grid_view',
     alt: 'Luxury marble and tile flooring',
-    price: 'From $3/sq ft',
   },
   {
     title: 'MEP Engineering',
@@ -37,7 +34,6 @@ const FALLBACK_SERVICES = [
     image: '/images/service-mep.jpg',
     icon: 'electrical_services',
     alt: 'MEP systems and professional installation',
-    price: 'From $5,000',
   },
   {
     title: 'Painting',
@@ -46,7 +42,6 @@ const FALLBACK_SERVICES = [
     image: '/images/service-painting.jpg',
     icon: 'format_paint',
     alt: 'Interior painting and finishes',
-    price: 'From $2,000',
   },
 ];
 
@@ -77,7 +72,7 @@ export function Services() {
       <main className="flex-grow pb-24 min-w-0 overflow-x-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {services.map(({ title, description, image, icon, alt, price }) => (
+            {services.map(({ title, description, image, icon, alt }) => (
               <Link
                 key={title}
                 to="/contact"
@@ -100,7 +95,6 @@ export function Services() {
                   <p className="text-slate-300 text-sm leading-relaxed mb-2 opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100 transform translate-y-4 group-hover:translate-y-0">
                     {description}
                   </p>
-                  <p className="text-primary text-sm font-bold mb-4">{price}</p>
                   <div className="flex items-center text-white text-sm font-semibold group-hover:text-primary transition-colors">
                     <span>Explore {title}</span>
                     <span className="material-icons-outlined text-base ml-1 transform group-hover:translate-x-1 transition-transform">
