@@ -16,7 +16,7 @@ export function Footer() {
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 min-w-0">
           <div className="col-span-1 md:col-span-2">
             <Link to="/" className="flex items-center gap-2 mb-4 inline-block">
-              <img src={settings.logo_url || '/weblogo.svg'} alt={settings.site_name || 'D-Lux We Builders'} className="h-16 sm:h-18 w-auto logo-theme" />
+              <img src={settings.logo_url || '/fullfinalllogo.svg'} alt={settings.site_name || 'D-Lux We Builders'} className="h-20 sm:h-24 w-auto" />
             </Link>
             <p className="text-slate-400 text-sm max-w-xs leading-relaxed">
               {settings.footer_text || 'Transforming houses into dream homes with precision, quality, and a deluxe touch. Serving North Bellmore and the greater Long Island area.'}

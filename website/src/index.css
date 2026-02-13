@@ -37,6 +37,22 @@
   background: #137fec;
 }
 
+/* Firefox scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #1a2632 #101922;
+}
+
+/* Fallback when backdrop-filter not supported */
+@supports not (backdrop-filter: blur(12px)) and not (-webkit-backdrop-filter: blur(12px)) {
+  .glass-header {
+    background: rgba(16, 25, 34, 0.95);
+  }
+  .glass-panel {
+    background: rgba(22, 32, 42, 0.95);
+  }
+}
+
 .glass-header {
   background: rgba(16, 25, 34, 0.7);
   backdrop-filter: blur(12px);
@@ -107,9 +123,4 @@
 }
 .map-filter {
   filter: grayscale(100%) invert(92%) contrast(83%);
-}
-
-/* Logo color filter – matches theme primary (#137fec) */
-.logo-theme {
-  filter: brightness(0) saturate(100%) invert(42%) sepia(93%) saturate(1800%) hue-rotate(196deg) brightness(98%) contrast(101%);
 }

@@ -2,7 +2,7 @@ import { createContext, useContext, useState, useEffect } from 'react';
 import { getSettings } from '../api/client';
 
 const defaultSettings = {
-  logo_url: '/weblogo.svg',
+  logo_url: '/fullfinalllogo.svg',
   site_name: 'D-Lux We Builders',
   contact_phone: '516-790-2544',
   contact_email: 'dluxwebuilder786@gmail.com',

@@ -18,9 +18,9 @@ export function Navbar() {
   return (
     <nav className="sticky top-0 z-50 w-full backdrop-blur-lg bg-white/80 dark:bg-background-dark/80 border-b border-slate-200 dark:border-slate-800/60">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20">
+        <div className="flex items-center justify-between h-24">
           <Link to="/" className="flex-shrink-0 flex items-center" onClick={closeMenu}>
-            <img src={settings.logo_url || '/weblogo.svg'} alt={settings.site_name || 'D-Lux We Builders'} className="h-16 sm:h-20 w-auto logo-theme" />
+            <img src={settings.logo_url || '/fullfinalllogo.svg'} alt={settings.site_name || 'D-Lux We Builders'} className="h-20 sm:h-24 w-auto" />
           </Link>
 
           <div className="hidden md:flex items-baseline space-x-8">

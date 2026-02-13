@@ -80,7 +80,7 @@ function seedIfEmpty() {
   const settingsCount = db.prepare('SELECT COUNT(*) as c FROM settings').get();
   if (settingsCount.c === 0) {
     const defaultSettings = [
-      ['logo_url', '/weblogo.svg'],
+      ['logo_url', '/fullfinalllogo.svg'],
       ['site_name', 'D-Lux We Builders'],
       ['contact_phone', '516-790-2544'],
       ['contact_email', 'dluxwebuilder786@gmail.com'],
