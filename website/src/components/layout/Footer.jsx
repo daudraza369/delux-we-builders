@@ -55,7 +55,17 @@ export function Footer() {
           </div>
         </div>
         <div className="mt-12 pt-8 border-t border-slate-800 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-slate-400">
-          <p>© {new Date().getFullYear()} D-Lux We Builders. All rights reserved.</p>
+          <p>
+            © {new Date().getFullYear()} D-Lux We Builders. All rights reserved. Website by{' '}
+            <a
+              href="https://activedigitalsolution.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-primary transition-colors"
+            >
+              Active Digital Solution
+            </a>
+          </p>
           <div className="flex gap-6">
             <a href="#" className="hover:text-slate-200">
               Privacy Policy
